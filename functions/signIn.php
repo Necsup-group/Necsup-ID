@@ -32,7 +32,13 @@ if (!empty($_POST['login_userid_mail'])) {
         if ($userRow['login2faUuid'] && $userRow['login2faExpires'] > date('Y-m-d h:i')) {
             $old2faUuidHashed = password_hash($userRow['login2faUuid'], PASSWORD_DEFAULT);
             setLoginCookie($old2faUuidHashed, $userRow['eMail'], "False", $rememberMe);
-            header("Location: ".$_SERVER['HTTP_REFERER']);
+
+            if (!empty($_POST['login_redirect'])) {
+                header("Location: ../../" . $_POST['login_redirect']);
+            }
+            else {
+                header("Location: " . $_SERVER['HTTP_REFERER']);
+            }
         }
 
         else if (empty($_POST['login_otc']) && $userRow['verifiedMail']) {
@@ -68,7 +74,13 @@ if (!empty($_POST['login_userid_mail'])) {
 
             $new2faUuidHashed = password_hash($new2faUuid, PASSWORD_DEFAULT);
             setLoginCookie($new2faUuidHashed, $userRow['eMail'], "False", $rememberMe);
-            header("Location: ".$_SERVER['HTTP_REFERER']);
+
+            if (!empty($_POST['login_redirect'])) {
+                header("Location: ../../" . $_POST['login_redirect']);
+            }
+            else {
+                header("Location: " . $_SERVER['HTTP_REFERER']);
+            }
         }
         else {
             redirectWithParam($_SERVER['HTTP_REFERER'], "informationIncorrectOTC", 1);

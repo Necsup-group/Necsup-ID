@@ -170,10 +170,10 @@
                 <?php 
                     if (!empty($_GET['passwordChangeSuccess'])) 
                         echo "<h4 style='margin-top: 12px; color: #248a21'>Your password has been reset! Try logging in again with your new password.</h4>";
-                    else if(!empty($_GET['informationIncorrect'])) 
+                    else if (!empty($_GET['informationIncorrect'])) 
                         echo "<h4 style='margin-top: 12px; color: #8a2121'>User ID / Mail or Password did not match any Necsup ID.
                             Try again with different information or try resetting your password if your ID mail is verified.</h4>";
-                    else if(!empty($_GET['informationIncorrectOTC'])) 
+                    else if (!empty($_GET['informationIncorrectOTC'])) 
                         echo "<h4 style='margin-top: 12px; color: #8a2121'>User ID / Mail, Password or the one time code did not match the Necsup ID.
                             Check if you made any spelling mistakes or if the one time code is incorrect.</h4>";
                 ?>
@@ -186,11 +186,15 @@
                 <input type="password" name="login_password" id="login_password" autocomplete="current-password" required>
                 <img src="./img/eye.svg" class="eyeShowPassword">
 
-                <?php if(!empty($_GET['loginOTCSent'])) { ?>
+                <?php if (!empty($_GET['loginOTCSent'])) { ?>
                     <div class="potentialOTC">
                         <label for="login_otc">One time code sent to your ID mail <b>*</b></label>
                         <input type="number" name="login_otc" id="login_otc" autocomplete="one-time-code" required>
                     </div>
+                <?php } ?>
+
+                <?php if (!empty($_GET['loginRedirectApp'])) { ?>
+                    <input type="hidden" name="login_redirect" id="login_redirect" value="<?= $_GET['loginRedirectApp'] ?>">
                 <?php } ?>
                 
                 <div class="form_row_space">
