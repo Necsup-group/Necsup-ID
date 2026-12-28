@@ -1,8 +1,6 @@
-.git
-.gitignore
+**/.git
+.git*
 .dockerignore
-.vercel
-vercel.json
 Dockerfile
-database-init.sql
-*.md
+**/*.sql
+**/*.md
