@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+.vercel
+vercel.json
+Dockerfile
+database-init.sql
+*.md
