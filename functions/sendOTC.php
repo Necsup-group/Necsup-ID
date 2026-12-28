@@ -4,7 +4,4 @@ header("Access-Control-Allow-Origin: https://necsup.com");
 header("Access-Control-Allow-Methods: POST");
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit;
 
-$mail = $_SERVER['HTTP_2FAMAIL'] ?? '';
-$action = $_SERVER['HTTP_ACTIONSTR'] ?? '';
-
-sendOTC($mail, $action);
+sendOTC($_SERVER['HTTP_2FAMAIL'] ?? '', "reset password");

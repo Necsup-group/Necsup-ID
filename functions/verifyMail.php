@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') exit;
 
 if (
     !empty($_POST['verifyMail_otc'])
-    && !empty($_COOKIE['necsup_login_mail'])
+    && isCurrentLoginValid()
 ) {
     $userRowResult = getDatabaseRow(
         "SELECT userId, oneTimeCode2fa, oneTimeCode2faExpires
@@ -21,8 +21,8 @@ if (
     if ($userRowResult->num_rows > 0) {
         $userRow = $userRowResult->fetch_assoc();
         if (
-            $userRow["oneTimeCode2fa"] == $_POST['verifyMail_otc']
-            || $userRow["oneTimeCode2faExpires"] > date('Y-m-d h:i')
+            password_verify($_POST['verifyMail_otc'], $userRow["oneTimeCode2fa"] ?? '')
+            && $userRow["oneTimeCode2faExpires"] > date('Y-m-d H:i')
         ) {
             runDatabaseCommand(
                 "UPDATE id_users SET 
