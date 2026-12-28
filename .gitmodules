@@ -1,0 +1,4 @@
+[submodule "necsup-api"]
+	path = necsup-api
+	url = https://github.com/Necsup-group/Necsup-API.git
+	branch = main

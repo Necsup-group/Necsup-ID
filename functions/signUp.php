@@ -17,9 +17,10 @@ if (!empty($_POST['signup_userid'])) {
 
     if ($userTakenResult->num_rows < 1) {
         $passwordHashed = password_hash($_POST['signup_password'], PASSWORD_DEFAULT);
+        $rememberMe = !empty($_POST['signup_rememberMe']);
         $new2faUuid = "Ncsp-OTC-".uniqid();
         $rememberMeExpiry = $rememberMe ? '+14 days' : '+1 days';
-        $newExpiryDate2fa = date('Y-m-d h:i', strtotime($rememberMeExpiry));
+        $newExpiryDate2fa = date('Y-m-d H:i', strtotime($rememberMeExpiry));
 
         runDatabaseCommand(
             "INSERT INTO id_users (
@@ -28,8 +29,8 @@ if (!empty($_POST['signup_userid'])) {
                 password,
                 login2faUuid,
                 login2faExpires
-            ) VALUES (?, '?', ?, ?, ?)", 
-            "ssss", [
+            ) VALUES (?, ?, ?, ?, ?)", 
+            "sssss", [
                 $_POST['signup_userid'],
                 $_POST['signup_mail'],
                 $passwordHashed,

@@ -9,7 +9,9 @@ RUN docker-php-ext-install mysqli pdo_mysql \
     && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:8080>/' /etc/apache2/sites-available/000-default.conf
 
 COPY . /var/www/html/
-RUN chown root:root /var/www/html && chmod 755 /var/www/html
+# The API code goes beside the web root, so the apps can load it but nobody can open it
+RUN mv /var/www/html/necsup-api /var/www/necsup-api \
+    && chown root:root /var/www/html && chmod 755 /var/www/html
 
 USER www-data
 EXPOSE 8080

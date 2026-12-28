@@ -36,12 +36,11 @@ window.addEventListener("load", () => {
         evt.preventDefault();
         let mailElement = document.querySelector("#changePass_mail");
         if (mailElement.value.length > 2 && mailElement.validity["valid"]) {
-            const response = await fetch('../../necsup-api/id/sendOTC.php', {
+            const response = await fetch('../functions/sendOTC.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    '2faMail': mailElement.value,
-                    'ActionStr': 'reset password'
+                    '2faMail': mailElement.value
                 }, body: "body"
             });
 

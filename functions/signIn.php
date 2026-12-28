@@ -27,14 +27,14 @@ if (!empty($_POST['login_userid_mail'])) {
     
     if ($userRow && password_verify($_POST['login_password'], $userRow['password'])) {
         $rememberMe = !empty($_POST['login_rememberMe']);
-        $newExpiryDate2fa = date('Y-m-d h:i', strtotime('+30 days'));
+        $newExpiryDate2fa = date('Y-m-d H:i', strtotime('+30 days'));
         
-        if ($userRow['login2faUuid'] && $userRow['login2faExpires'] > date('Y-m-d h:i')) {
+        if ($userRow['login2faUuid'] && $userRow['login2faExpires'] > date('Y-m-d H:i')) {
             $old2faUuidHashed = password_hash($userRow['login2faUuid'], PASSWORD_DEFAULT);
             setLoginCookie($old2faUuidHashed, $userRow['eMail'], "False", $rememberMe);
 
             if (!empty($_POST['login_redirect'])) {
-                header("Location: ../../" . $_POST['login_redirect']);
+                header("Location: " . getAppUrl($_POST['login_redirect']));
             }
             else {
                 header("Location: " . $_SERVER['HTTP_REFERER']);
@@ -49,14 +49,14 @@ if (!empty($_POST['login_userid_mail'])) {
         else if (
             !$userRow['verifiedMail'] || (!empty($_POST['login_otc'])
             && password_verify($_POST['login_otc'], $userRow['oneTimeCode2fa']))
-            && $userRow['oneTimeCode2faExpires'] > date('Y-m-d h:i')
+            && $userRow['oneTimeCode2faExpires'] > date('Y-m-d H:i')
         ) {
             $new2faUuid = "Ncsp-login-".uniqid();
             $rememberMeExpiry = $rememberMe ? '+14 days' : '+1 days';
             if ($rememberMe && $userRow['verifiedMail']) {
                 $rememberMeExpiry = '+30 days';
             }
-            $newExpiryDate2fa = date('Y-m-d h:i', strtotime($rememberMeExpiry));
+            $newExpiryDate2fa = date('Y-m-d H:i', strtotime($rememberMeExpiry));
 
             runDatabaseCommand(
                 "UPDATE id_users SET
@@ -76,7 +76,7 @@ if (!empty($_POST['login_userid_mail'])) {
             setLoginCookie($new2faUuidHashed, $userRow['eMail'], "False", $rememberMe);
 
             if (!empty($_POST['login_redirect'])) {
-                header("Location: ../../" . $_POST['login_redirect']);
+                header("Location: " . getAppUrl($_POST['login_redirect']));
             }
             else {
                 header("Location: " . $_SERVER['HTTP_REFERER']);

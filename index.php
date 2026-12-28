@@ -7,7 +7,7 @@
     ?>
 </head>
 <body><?php
-    if (!empty($_GET['signOutOf']) && !empty($_COOKIE['necsup_login_mail'])) {
+    if (!empty($_GET['signOutOf']) && isCurrentLoginValid()) {
         setLoginCookie("", $_COOKIE['necsup_login_mail'], $_GET['signOutOf']);
         header("Location: ./");
         exit;
@@ -118,7 +118,7 @@
                     if (!empty($_GET['verifyMailRequest']) && !$userRow['verifiedMail']) {
                         sendOTC($userRow['eMail'], "verify Mail"); 
                         
-                        ?><form action="../necsup-api/id/verifyMail.php" method="post" id="verifyMailForm">
+                        ?><form action="./functions/verifyMail.php" method="post" id="verifyMailForm">
                             <div class="potentialOTC">
                                 <label for="verifyMail_otc">One time code sent to your alleged ID mail <b>*</b></label>
                                 <div class="form_row_space submit">
@@ -132,7 +132,7 @@
                         if ($userRow['verifiedMail']) {
                             sendOTC($userRow['eMail'], "delete ID");
                             
-                            ?><form action="../necsup-api/id/deleteId.php" method="post">
+                            ?><form action="./functions/deleteId.php" method="post">
                                 <div class="potentialOTC">
                                     <label for="deleteId_otc">One time code sent to your ID mail <b>*</b><br><span style="font-size: 13px">
                                         When deleting your Necsup ID, info on all other Necusp apps will also be completely removed.</span></label>
@@ -194,7 +194,7 @@
                 <?php } ?>
 
                 <?php if (!empty($_GET['loginRedirectApp'])) { ?>
-                    <input type="hidden" name="login_redirect" id="login_redirect" value="<?= $_GET['loginRedirectApp'] ?>">
+                    <input type="hidden" name="login_redirect" id="login_redirect" value="<?= htmlspecialchars($_GET['loginRedirectApp']) ?>">
                 <?php } ?>
                 
                 <div class="form_row_space">

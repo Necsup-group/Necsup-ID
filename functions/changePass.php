@@ -15,15 +15,15 @@ if (!empty($_POST['changePass_mail']) && !empty($_POST['changePass_OTC'])) {
         WHERE eMail = ?
         AND verifiedMail = true",
         "s", [
-            $userRow['eMail']
+            $_POST['changePass_mail']
         ]
     );
 
     if ($userRowResult->num_rows > 0) {
         $userRow = $userRowResult->fetch_assoc();
         if (
-            $userRow["oneTimeCode2fa"] == $_POST['changePass_OTC']
-            || $userRow["oneTimeCode2faExpires"] > date('Y-m-d')
+            password_verify($_POST['changePass_OTC'], $userRow["oneTimeCode2fa"] ?? '')
+            && $userRow["oneTimeCode2faExpires"] > date('Y-m-d H:i')
         ) {         
             $hashedPassword = password_hash($_POST['changePass_new'], PASSWORD_DEFAULT);
             runDatabaseCommand(
@@ -39,6 +39,17 @@ if (!empty($_POST['changePass_mail']) && !empty($_POST['changePass_OTC'])) {
             setLoginCookie($userRow["userId"], $userRow["eMail"], "Account");
             redirectWithParam(dirname($_SERVER['HTTP_REFERER'], 1), "passwordChangeSuccess", 1);
         }
+
+        // One try per code, so the code can't be guessed
+        runDatabaseCommand(
+            "UPDATE id_users SET
+                oneTimeCode2fa = null,
+                oneTimeCode2faExpires = null
+            WHERE eMail = ?",
+            "s", [
+                $userRow['eMail']
+            ]
+        );
     }
     redirectWithParam($_SERVER['HTTP_REFERER'], "passwordChangeFail", 1);
 }
